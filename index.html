@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MJ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤓</text></svg>">
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <nav>
+    <div class="nav-name">Martin Joshy</div>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="theme-toggle" onclick="toggleTheme()">◐</button>
+    </div>
+  </nav>
+
+  <main>
+    <section id="about">
+      <h1>Martin Joshy</h1>
+      <p class="role">Software Engineer</p>
+      
+      <div class="box" style="margin-top: 20px;">
+        <div class="box-label">Me</div>
+        <div class="obs">Passionate about understanding computing at the lowest levels of abstraction, from kernel architecture to database internals and web server optimization.</div>
+        <div class="obs">Currently building LazyAWS, a TUI for managing S3 and EC2 resources in Go.</div>
+        <div class="obs">Based in Kochi, Kerala. Previously worked in hospitality (Hyatt, Marriott) before transitioning to full-stack development.</div>
+      </div>
+    </section>
+
+    <section id="blog">
+      <div class="section-label">Recent Experiments</div>
+      <div class="two-col">
+        <div class="box">
+          <div class="box-label">Writing</div>
+          <div class="entry">
+            <span class="entry-title">Coming soon</span>
+            <span class="entry-date">2026</span>
+          </div>
+        </div>
+        <div class="box">
+          <div class="box-label">Topics</div>
+          <div class="tags">
+            <span class="tag">Go</span>
+            <span class="tag">AWS</span>
+            <span class="tag">Python</span>
+            <span class="tag">Systems</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-label">Personal Projects</div>
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
+        
+        <a href="#" class="project-link">
+          <div class="box">
+            <div class="entry-label">Project</div>
+            <div class="entry-title">LazyAWS</div>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">TUI for managing S3 and EC2 resources. Built in Go to learn the language while solving real AWS Console frustrations.</p>
+            <div class="tags" style="margin-top:10px;">
+              <span class="tag">Go</span>
+              <span class="tag">AWS</span>
+              <span class="tag">TUI</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="project-link">
+          <div class="box">
+            <div class="entry-label">Project</div>
+            <div class="entry-title">Document Parser AI Chatbot</div>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">AI agentic app for HR to parse resumes from Gmail/Drive, store as vectors in PostgreSQL, and query with natural language.</p>
+            <div class="tags" style="margin-top:10px;">
+              <span class="tag">FastAPI</span>
+              <span class="tag">LangGraph</span>
+              <span class="tag">PostgreSQL</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-label">Work Experience</div>
+      
+      <div class="box" style="margin-bottom: 16px;">
+        <div class="entry-label">Company</div>
+        <div class="entry-title">Shemon Software Solution</div>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:4px;margin-bottom:12px;">Software Engineer · Remote · Dec 2024 – Present</p>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div style="padding:10px;background:var(--bg-box);border:1px solid var(--border);">
+            <div class="entry-label">Butterfly Learnings</div>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">Patient management system built with Django and React.</p>
+            <div class="tags" style="margin-top:6px;">
+              <span class="tag">Django</span>
+              <span class="tag">React</span>
+              <span class="tag">AWS</span>
+            </div>
+          </div>
+          
+          <div style="padding:10px;background:var(--bg-box);border:1px solid var(--border);">
+            <div class="entry-label">Lead Management System</div>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">Lead aggregation from Facebook and LinkedIn via OAuth. JWT auth.</p>
+            <div class="tags" style="margin-top:6px;">
+              <span class="tag">Django</span>
+              <span class="tag">OAuth</span>
+              <span class="tag">JWT</span>
+            </div>
+          </div>
+          
+          <div style="padding:10px;background:rgba(255,255,240,0.5);border:1px solid #e0e0c8;grid-column: span 2;">
+            <div class="entry-label">Monitoring Stack</div>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">Built observability stack with Grafana, Prometheus, Logstash, and Pyroscope. Centralized logs from nginx, Gunicorn, and Celery for faster debugging.</p>
+            <div class="tags" style="margin-top:6px;">
+              <span class="tag">Grafana</span>
+              <span class="tag">Prometheus</span>
+              <span class="tag">Logstash</span>
+              <span class="tag">Pyroscope</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="entry-label">Previous Experience</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div style="padding:10px;background:var(--bg-box);border:1px solid var(--border);">
+            <div class="entry-label">Hyatt</div>
+            <div class="entry-title" style="font-size:14px;">Front Office Associate</div>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">Trivandrum, Kerala</p>
+            <div class="tags" style="margin-top:6px;">
+              <span class="tag">2022 - 2023</span>
+            </div>
+          </div>
+          
+          <div style="padding:10px;background:var(--bg-box);border:1px solid var(--border);">
+            <div class="entry-label">Marriott International</div>
+            <div class="entry-title" style="font-size:14px;">Front Office Associate</div>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">Trivandrum, Kerala</p>
+            <div class="tags" style="margin-top:6px;">
+              <span class="tag">2022</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-label">Communication</div>
+      <div class="box">
+        <div class="contact-row">
+          <span>Email: <a href="mailto:martinjoshy28@gmail.com">martinjoshy28@gmail.com</a></span>
+          <span>GitHub: <a href="https://github.com/martin-joshy">@martin-joshy</a></span>
+        </div>
+        <div class="contact-row" style="margin-top:8px;">
+          <span>LinkedIn: <a href="https://www.linkedin.com/in/martinj28">@martinj28</a></span>
+          <span>Location: Kochi, Kerala, IN</span>
+        </div>
+        <div class="contact-row" style="margin-top:8px;">
+          <span>Phone: +91 702 588 34 90</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Martin Joshy</span>
+      <span>Last updated: April 2026</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

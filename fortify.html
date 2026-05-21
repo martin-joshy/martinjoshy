@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fortify · Martin Joshy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <nav>
+    <div class="nav-name">Martin Joshy</div>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#blog">Blog</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <button class="theme-toggle" onclick="toggleTheme()">◐</button>
+    </div>
+  </nav>
+
+  <main>
+    <section id="project-header">
+      <a href="index.html#projects" class="back-link">← Back to projects</a>
+
+      <h1 style="margin-top: 16px;">Fortify</h1>
+      <p class="role" style="font-size: 14px;">AI-powered chatbot for IB students</p>
+
+      <div class="tags" style="margin-top: 12px;">
+        <span class="tag">FastAPI</span>
+        <span class="tag">LangGraph</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">Claude API</span>
+        <span class="tag">RAG</span>
+        <span class="tag">React</span>
+      </div>
+    </section>
+
+    <section id="project-content">
+      <div class="box">
+        <div class="box-label">Overview</div>
+        <p style="font-size: 14px; line-height: 1.8;">
+          Fortify is an AI-powered chatbot built specifically for International Baccalaureate (IB) students. Unlike generic tutoring bots, Fortify has deep knowledge of the IB syllabus and curriculum across subjects. It uses RAG (Retrieval Augmented Generation) to pull from official IB documents, past papers, and curated resources — ensuring answers are always syllabus-aligned.
+        </p>
+        <p style="font-size: 14px; line-height: 1.8; margin-top: 12px;">
+          Over time, Fortify learns from each student's interactions — their weak areas, preferred learning style, and pace — to deliver increasingly personalized responses, practice questions, and study guidance.
+        </p>
+      </div>
+
+      <div style="height: 24px;"></div>
+
+      <div class="box">
+        <div class="box-label">Key Features</div>
+        <div class="feature-list">
+          <div class="feature-item">
+            <span class="feature-icon">→</span>
+            <div>
+              <div class="entry-title">Syllabus-Aware RAG</div>
+              <p style="font-size: 12px; color: var(--text-muted);">Retrieves context from IB syllabus documents, subject guides, and past papers via PostgreSQL vector embeddings.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">→</span>
+            <div>
+              <div class="entry-title">Personalized Learning</div>
+              <p style="font-size: 12px; color: var(--text-muted);">Builds a student model over time — tracks mastered topics, common mistakes, and learning preferences.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">→</span>
+            <div>
+              <div class="entry-title">Agentic Workflows</div>
+              <p style="font-size: 12px; color: var(--text-muted);">LangGraph orchestrates multi-step agents — syllabus lookup, question generation, answer evaluation, and progress tracking.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">→</span>
+            <div>
+              <div class="entry-title">Claude-Powered</div>
+              <p style="font-size: 12px; color: var(--text-muted);">Uses Claude API for natural, context-aware explanations and adaptive tutoring dialogue.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height: 24px;"></div>
+
+      <div class="box">
+        <div class="box-label">Media</div>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">Screenshots, demos, and walkthroughs.</p>
+
+        <video controls class="demo-video">
+          <source src="assets/fortify-demo.mp3" type="video/mp4">
+        </video>
+      </div>
+
+      <div style="height: 24px;"></div>
+
+      <div class="box">
+        <div class="box-label">Architecture</div>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">High-level system overview.</p>
+
+        <div class="arch-description">
+          <p>The user selects a learning mode from the dropdown, which dynamically loads the corresponding prompts. Two supervisor nodes orchestrate the conversation:</p>
+          <div class="arch-step"><span class="arch-node">Relevance Router</span> — selects the appropriate system prompt based on conversation context and user preferences. For example, if the user leans toward debate and counter-arguments, the structured debate prompt is activated.</div>
+          <div class="arch-step"><span class="arch-node">Determine Subject</span> — identifies the subject from the user's question and loads only the relevant curriculum. This keeps the context window short and reduces hallucination.</div>
+          <div class="arch-step"><span class="arch-node">RAG</span> — performs semantic search against the PostgreSQL vector database and retrieves the required documents.</div>
+          <p class="arch-note">Originally the two supervisor nodes ran synchronously. A later enhancement made them async, drastically reducing time-to-first-token. Today we would build this differently using agentic frameworks and MCP servers, but this project was a valuable learning experience at an early stage of applied AI.</p>
+        </div>
+        <div class="diagram-viewer">
+          <div class="diagram-viewport" id="diagram-viewport">
+            <img src="./assets/fortify-diagram.svg" alt="Fortify Architecture Diagram" id="architecture-diagram">
+          </div>
+          <div class="zoom-controls">
+            <button class="zoom-btn" onclick="zoomIn()" title="Zoom in">+</button>
+            <button class="zoom-btn" onclick="zoomOut()" title="Zoom out">−</button>
+            <button class="zoom-btn" onclick="zoomReset()" title="Reset">⟲</button>
+          </div>
+        </div>
+        <p style="font-size: 12px; color: var(--text-dim); margin-top: 8px; text-align: center;">
+          <span style="color: var(--text-muted);">Drag to pan · Scroll to zoom</span>
+        </p>
+      </div>
+    </section>
+
+    <div class="box" style="margin-bottom: 24px;">
+      <p style="font-size: 12px; color: var(--text-dim); line-height: 1.8;">
+        Special thanks to <a href="https://www.linkedin.com/in/mohit-lala-b2261524/" target="_blank" style="color: var(--accent);">Mohit</a> for bringing me into this project and guiding me at every stage.
+      </p>
+    </div>
+
+    <footer>
+      <span>© 2026 Martin Joshy</span>
+      <span><a href="index.html" style="color: var(--text-dim); text-decoration: none;">← Back to home</a></span>
+    </footer>
+  </main>
+
+  <script src="https://unpkg.com/@panzoom/panzoom@4.6.2/dist/panzoom.min.js"></script>
+  <script>
+    let panzoomInstance = null;
+
+    function initPanzoom() {
+      const viewport = document.getElementById('diagram-viewport');
+      if (!viewport) return;
+
+      const elem = viewport.querySelector('img');
+      if (!elem) return;
+
+      panzoomInstance = Panzoom(elem, {
+        maxScale: 8,
+        minScale: 0.5,
+        startScale: 0.6,
+        startX: 0,
+        startY: 0,
+        contain: false,
+      });
+
+      const parent = viewport;
+      parent.addEventListener('wheel', panzoomInstance.zoomWithWheel, { passive: false });
+
+      viewport.addEventListener('mousedown', () => {
+        viewport.style.cursor = 'grabbing';
+      });
+      viewport.addEventListener('mouseup', () => {
+        viewport.style.cursor = 'grab';
+      });
+      viewport.addEventListener('mouseleave', () => {
+        viewport.style.cursor = 'grab';
+      });
+    }
+
+    function zoomIn() {
+      if (panzoomInstance) panzoomInstance.zoomIn();
+    }
+
+    function zoomOut() {
+      if (panzoomInstance) panzoomInstance.zoomOut();
+    }
+
+    function zoomReset() {
+      if (panzoomInstance) panzoomInstance.reset();
+    }
+
+    document.addEventListener('DOMContentLoaded', initPanzoom);
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
